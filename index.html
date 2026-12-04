@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>ToolBloom – free everyday tools</title>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,700&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcode-generator/1.4.4/qrcode.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/mammoth/1.6.0/mammoth.browser.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jsQR/1.4.0/jsQR.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/docx/7.1.0/index.js"></script>
+<style>
+:root{--bg:#FAF6EE;--ink:#0B3D2E;--mute:#5d6f67;--card:#fff;--line:rgba(11,61,46,.14);--coral:#FF6B57;--mango:#FFB627;--lagoon:#14B8A6;--pink:#E83E8C;--shadow:0 1px 2px rgba(11,61,46,.06),0 12px 32px -12px rgba(11,61,46,.18);box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#08241b;--ink:#f6efe0;--mute:#9db5aa;--card:#0e3426;--line:rgba(246,239,224,.14);--shadow:0 12px 32px -12px rgba(0,0,0,.5)}}
+:root[data-theme="dark"]{--bg:#08241b;--ink:#f6efe0;--mute:#9db5aa;--card:#0e3426;--line:rgba(246,239,224,.14);--shadow:0 12px 32px -12px rgba(0,0,0,.5)}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.55 'DM Sans',system-ui,sans-serif;overflow-x:hidden}
+h1,h2,h3{font-family:Fraunces,Georgia,serif;font-weight:700;line-height:1.05;margin:0;letter-spacing:-.02em}
+.wrap{max-width:1080px;margin:0 auto;padding:0 20px}
+nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;backdrop-filter:blur(14px);background:color-mix(in srgb,var(--bg) 70%,transparent);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;align-items:center;justify-content:space-between;height:60px}
+.logo{font:700 22px Fraunces,serif;color:var(--ink);text-decoration:none;display:flex;gap:8px;align-items:center}
+.logo i{width:14px;height:14px;border-radius:50% 50% 50% 0;background:var(--coral);display:inline-block;transform:rotate(-45deg)}
+button,.btn{font:500 15px 'DM Sans',sans-serif;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;padding:9px 16px;cursor:pointer;transition:transform .2s,background .2s}
+button:hover{transform:translateY(-1px)}
+button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{outline:3px solid var(--lagoon);outline-offset:2px}
+.primary{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.hero{position:relative;padding:56px 0 28px}
+.hero h1{font-size:clamp(40px,9vw,84px);max-width:11em}
+.hero p{max-width:32em;color:var(--mute);font-size:18px;margin:18px 0 0}
+.blob{position:absolute;border-radius:50%;filter:blur(60px);opacity:.45;z-index:-1;animation:drift 14s ease-in-out infinite alternate}
+.b1{width:260px;height:260px;background:var(--mango);right:-40px;top:0}
+.b2{width:220px;height:220px;background:var(--lagoon);right:140px;top:90px;animation-delay:-6s}
+@keyframes drift{to{transform:translate(-40px,40px) scale(1.15)}}
+.search{margin:26px 0 8px;width:100%;max-width:420px;padding:13px 18px;border:1px solid var(--line);border-radius:999px;background:var(--card);color:var(--ink);font:inherit}
+.bento{display:grid;grid-template-columns:repeat(4,1fr);grid-auto-rows:150px;gap:14px;padding:18px 0 56px}
+.tile{position:relative;overflow:hidden;border-radius:26px;padding:20px;color:#fff;text-decoration:none;display:flex;flex-direction:column;justify-content:space-between;box-shadow:var(--shadow);transition:transform .35s cubic-bezier(.2,.8,.2,1);cursor:pointer;animation:rise .7s cubic-bezier(.2,.8,.2,1) backwards}
+.tile:hover{transform:translateY(-6px) rotate(-.4deg)}
+.tile h3{font-size:24px}.tile p{margin:6px 0 0;font-size:14px;opacity:.92;max-width:20em}
+.tile .ic{font-size:30px;line-height:1}
+.tile .tag{align-self:flex-start;font-size:12px;background:rgba(255,255,255,.25);padding:3px 10px;border-radius:99px}
+.tile.big{grid-column:span 2;grid-row:span 2}.tile.wide{grid-column:span 2}
+.tile.big h3{font-size:38px}
+.tile::after{content:"";position:absolute;right:-30px;bottom:-30px;width:120px;height:120px;border-radius:50%;background:rgba(255,255,255,.14);transition:transform .5s}
+.tile:hover::after{transform:scale(1.8)}
+.c1{background:var(--coral)}.c2{background:var(--lagoon)}.c3{background:var(--mango);color:#3a2a00}.c4{background:var(--ink);color:#f6efe0}.c5{background:var(--pink)}.c6{background:#1f7a5c}.c7{background:#e0553f}
+:root[data-theme="dark"] .c4{background:#14503b}
+@keyframes rise{from{opacity:0;transform:translateY(24px)}}
+@media(max-width:700px){.bento{grid-template-columns:repeat(2,1fr);grid-auto-rows:140px}.tile.big{grid-row:span 2}.tile h3{font-size:20px}.tile.big h3{font-size:30px}}
+.tool{padding:34px 0 60px;animation:rise .5s backwards}
+.tool h2{font-size:clamp(34px,7vw,56px);margin:14px 0 8px}
+.grid2{display:grid;grid-template-columns:1.4fr 1fr;gap:16px;margin-top:22px}
+@media(max-width:760px){.grid2{grid-template-columns:1fr}}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:26px;padding:20px;box-shadow:var(--shadow)}
+textarea,input[type=text],select{width:100%;border:1px solid var(--line);border-radius:16px;background:transparent;color:var(--ink);padding:14px;font:inherit}
+textarea{min-height:260px;resize:vertical}
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.stat{border-radius:18px;padding:14px;background:color-mix(in srgb,var(--lagoon) 14%,transparent)}
+.stat:nth-child(2){background:color-mix(in srgb,var(--mango) 22%,transparent)}.stat:nth-child(3){background:color-mix(in srgb,var(--coral) 18%,transparent)}.stat:nth-child(4){background:color-mix(in srgb,var(--pink) 16%,transparent)}
+.stat b{display:block;font:700 34px Fraunces,serif;line-height:1}.stat span{font-size:13px;color:var(--mute)}
+.kw{margin-top:12px;font-size:14px;color:var(--mute)}.kw em{font-style:normal;background:var(--mango);color:#3a2a00;border-radius:99px;padding:2px 10px;margin:3px 4px 0 0;display:inline-block}
+.row{display:flex;gap:12px;flex-wrap:wrap;align-items:center;margin-top:12px}
+.row label{font-size:14px;color:var(--mute);display:flex;gap:8px;align-items:center}
+input[type=color]{width:44px;height:36px;border:1px solid var(--line);border-radius:10px;background:none;padding:2px}
+.qrbox{display:grid;place-items:center;min-height:300px;border-radius:20px;background:repeating-conic-gradient(#0000 0 25%,rgba(11,61,46,.05) 0 50%) 0 0/20px 20px}
+.qrbox img{width:min(100%,280px);image-rendering:pixelated;border-radius:12px;animation:pop .35s cubic-bezier(.2,1.4,.4,1)}
+@keyframes pop{from{transform:scale(.85);opacity:0}}
+.note{color:var(--mute);font-size:14px;margin-top:10px}
+#toast{position:fixed;left:50%;bottom:calc(24px + env(safe-area-inset-bottom,0px));transform:translate(-50%,40px);background:var(--ink);color:var(--bg);padding:10px 18px;border-radius:99px;opacity:0;transition:.3s;z-index:9}
+#toast.on{opacity:1;transform:translate(-50%,0)}
+footer{border-top:1px solid var(--line);padding:22px 0;color:var(--mute);font-size:14px}
+.drop{display:block;border:2px dashed var(--line);border-radius:22px;padding:30px 20px;text-align:center;cursor:pointer;transition:.25s}.drop:hover{border-color:var(--coral);background:color-mix(in srgb,var(--coral) 8%,transparent);transform:scale(1.01)}.btn{text-decoration:none;display:inline-block}#ed{min-height:320px;border:1px solid var(--line);border-radius:16px;padding:16px;margin-top:12px;outline:none;background:var(--card)}#scv{width:100%;max-width:420px;border-radius:18px;margin-top:12px}#scr{margin-top:12px;word-break:break-all;font-weight:500}button:disabled{opacity:.45;cursor:not-allowed}input[type=number],input[type=range]{accent-color:var(--coral)}
+[hidden]{display:none!important}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<nav><div class="wrap"><a class="logo" href="#home"><i></i>ToolBloom</a><button id="theme" aria-label="Toggle dark mode">Dark mode</button></div></nav>
+
+<main class="wrap">
+<section id="home">
+  <div class="hero">
+    <div class="blob b1"></div><div class="blob b2"></div>
+    <h1>Small tools that get the job done</h1>
+    <p>Free, fast and private. Everything runs in your browser, so your files never leave your device.</p>
+    <input class="search" id="q" type="text" placeholder="Search tools…" aria-label="Search tools">
+  </div>
+  <div class="bento" id="bento">
+    <a class="tile big c1" href="#counter" data-n="word counter" style="animation-delay:.05s"><span class="ic">✎</span><div><h3>Word counter</h3><p>Words, characters, reading time and your most used keywords, live as you type.</p></div></a>
+    <a class="tile c2" href="#qr" data-n="qr generator" style="animation-delay:.12s"><span class="ic">▦</span><div><h3>QR generator</h3></div></a>
+    <a class="tile c3" href="#scanner" data-n="qr scanner" style="animation-delay:.18s"><span class="ic">◎</span><div><h3>QR scanner</h3></div></a>
+    <a class="tile wide c4" href="#w2p" data-n="word to pdf" style="animation-delay:.24s"><span class="ic">⇢</span><div><h3>Word to PDF</h3><p>Turn a .docx into a clean PDF.</p></div></a>
+    <a class="tile c5" href="#p2w" data-n="pdf to word" style="animation-delay:.3s"><span class="ic">⇠</span><div><h3>PDF to Word</h3></div></a>
+    <a class="tile c6" href="#jpg" data-n="jpg tools image" style="animation-delay:.36s"><span class="ic">▣</span><div><h3>JPG tools</h3></div></a>
+    <a class="tile wide c7" href="#editor" data-n="word editor" style="animation-delay:.42s"><span class="ic">❡</span><div><h3>Word editor</h3><p>Write, format and export in one place.</p></div></a>
+  </div>
+</section>
+
+<section id="counter" class="tool" hidden>
+  <a href="#home" class="btn" style="text-decoration:none">Back</a>
+  <h2>Word counter</h2><p class="note" style="margin:0">Paste or type. Counts update as you go.</p>
+  <div class="grid2">
+    <div class="panel"><textarea id="txt" placeholder="Start typing or paste your text here…" aria-label="Text to count"></textarea>
+      <div class="row"><button id="clr">Clear</button><button id="cp">Copy text</button></div></div>
+    <div class="panel"><div class="stats">
+      <div class="stat"><b id="w">0</b><span>Words</span></div><div class="stat"><b id="c">0</b><span>Characters</span></div>
+      <div class="stat"><b id="s">0</b><span>Sentences</span></div><div class="stat"><b id="r">0 min</b><span>Reading time</span></div></div>
+      <div class="kw" id="kw">Top keywords appear here.</div></div>
+  </div>
+</section>
+
+<section id="qr" class="tool" hidden>
+  <a href="#home" class="btn" style="text-decoration:none">Back</a>
+  <h2>QR generator</h2><p class="note" style="margin:0">Enter a link or text. Your code updates instantly.</p>
+  <div class="grid2">
+    <div class="panel"><input id="qt" type="text" value="https://example.com" aria-label="Text or URL for the QR code">
+      <div class="row"><label>Code <input type="color" id="fg" value="#0B3D2E"></label><label>Background <input type="color" id="bg" value="#ffffff"></label>
+      <label>Quality <select id="ec"><option value="L">Low</option><option value="M" selected>Medium</option><option value="H">High</option></select></label></div>
+      <p class="note">To save the image, press and hold it (or right-click) and choose Save image.</p></div>
+    <div class="panel qrbox" id="qb"></div>
+  </div>
+</section>
+<section id="w2p" class="tool" hidden><a href="#home" class="btn">Back</a><h2>Word to PDF</h2><p class="note" style="margin:0">Text converts well. Images, tables and complex layouts may not carry over.</p>
+<div class="panel" style="margin-top:22px"><label class="drop">Choose a .docx file<input type="file" id="w2pf" accept=".docx" hidden></label><p class="note" id="w2pm">No file chosen.</p><button class="primary" id="w2pb" disabled>Save as PDF</button></div></section>
+<section id="p2w" class="tool" hidden><a href="#home" class="btn">Back</a><h2>PDF to Word</h2><p class="note" style="margin:0">Extracts the text of a PDF into a .docx. Scanned PDFs have no text to extract.</p>
+<div class="panel" style="margin-top:22px"><label class="drop">Choose a PDF file<input type="file" id="p2wf" accept=".pdf" hidden></label><p class="note" id="p2wm">No file chosen.</p><button class="primary" id="p2wb" disabled>Save as Word</button></div></section>
+<section id="jpg" class="tool" hidden><a href="#home" class="btn">Back</a><h2>JPG tools</h2><p class="note" style="margin:0">Pick a task, choose your files, then run it.</p>
+<div class="panel" style="margin-top:22px"><select id="jgm" aria-label="Task"><option value="pdf">JPG to PDF (one page per image)</option><option value="min">Compress an image</option><option value="p2j">PDF to JPG (one page)</option></select>
+<label class="drop" style="margin-top:12px"><span id="jgn">Choose files</span><input type="file" id="jgf" accept="image/*,.pdf" multiple hidden></label>
+<div class="row"><label>Quality <input type="range" id="jgq" min="30" max="95" value="70"></label><label>PDF page <input type="number" id="jgp" min="1" value="1" style="width:70px;padding:8px;border:1px solid var(--line);border-radius:10px;background:transparent;color:var(--ink)"></label></div>
+<div class="row"><button class="primary" id="jgb">Run</button></div></div></section>
+<section id="scanner" class="tool" hidden><a href="#home" class="btn">Back</a><h2>QR scanner</h2><p class="note" style="margin:0">Upload a photo of a QR code, or scan with your camera.</p>
+<div class="panel" style="margin-top:22px"><label class="drop">Choose an image<input type="file" id="scf" accept="image/*" hidden></label><div class="row"><button id="scc">Use camera</button><button id="scx">Stop camera</button></div><video id="scv" playsinline muted hidden></video><div id="scr" role="status"></div></div></section>
+<section id="editor" class="tool" hidden><a href="#home" class="btn">Back</a><h2>Word editor</h2><p class="note" style="margin:0">Your writing saves in this browser as you type.</p>
+<div class="panel" style="margin-top:22px"><div class="row" id="tb" style="margin:0"><button data-c="bold"><b>B</b></button><button data-c="italic"><i>I</i></button><button data-c="underline"><u>U</u></button><button data-c="formatBlock" data-v="h1">Title</button><button data-c="formatBlock" data-v="h2">Heading</button><button data-c="formatBlock" data-v="p">Text</button><button data-c="insertUnorderedList">Bullets</button><button data-c="insertOrderedList">Numbers</button><button data-c="justifyCenter">Center</button><button data-c="justifyLeft">Left</button></div>
+<div id="ed" contenteditable="true" aria-label="Document"><h2>Untitled document</h2><p>Start writing here.</p></div>
+<div class="row"><button class="primary" id="edw">Save as Word</button><button id="edp">Save as PDF</button></div></div></section>
+</main>
+<footer><div class="wrap">ToolBloom. More tools are on the way.</div></footer>
+<div id="toast" role="status"></div>
+
+<script>
+const $=id=>document.getElementById(id);
+function toast(m){const t=$('toast');t.textContent=m;t.classList.add('on');clearTimeout(toast.t);toast.t=setTimeout(()=>t.classList.remove('on'),1800)}
+const IDS=['home','counter','qr','w2p','p2w','jpg','scanner','editor'];var stream;
+function route(){const h=location.hash.slice(1);const id=IDS.includes(h)?h:'home';stopCam();
+  IDS.forEach(s=>$(s).hidden=s!==id);window.scrollTo(0,0)}
+addEventListener('hashchange',route);route();
+/* theme */
+try{const t=localStorage.getItem('tb-theme');if(t)document.documentElement.dataset.theme=t}catch(e){}
+$('theme').onclick=()=>{const d=document.documentElement,dark=getComputedStyle(d).getPropertyValue('--bg').trim()==='#08241b';
+  d.dataset.theme=dark?'light':'dark';try{localStorage.setItem('tb-theme',d.dataset.theme)}catch(e){}};
+/* search */
+$('q').oninput=e=>{const v=e.target.value.toLowerCase();document.querySelectorAll('#bento .tile').forEach(t=>t.style.display=t.dataset.n.includes(v)?'':'none')};
+document.querySelectorAll('.tile:not([href])').forEach(t=>t.onclick=()=>toast('This tool is coming soon'));
+/* word counter */
+const stop=new Set('the a an and or but of to in on for with is are was were it this that as at by be from i you we they he she not have has had so if'.split(' '));
+function count(){const v=$('txt').value,words=v.trim().match(/\S+/g)||[];
+  $('w').textContent=words.length;$('c').textContent=v.length;
+  $('s').textContent=(v.match(/[^.!?]+[.!?]+|[^.!?]+$/g)||[]).filter(x=>x.trim()).length;
+  const m=Math.ceil(words.length/230);$('r').textContent=(words.length?Math.max(m,1):0)+' min';
+  const f={};words.forEach(w=>{w=w.toLowerCase().replace(/[^\p{L}\p{N}']/gu,'');if(w.length>2&&!stop.has(w))f[w]=(f[w]||0)+1});
+  const top=Object.entries(f).sort((a,b)=>b[1]-a[1]).slice(0,6);
+  $('kw').innerHTML=top.length?'Top keywords: '+top.map(([k,n])=>`<em>${k.replace(/</g,'&lt;')} ${n}</em>`).join(''):'Top keywords appear here.'}
+$('txt').oninput=count;$('clr').onclick=()=>{$('txt').value='';count()};
+$('cp').onclick=()=>{navigator.clipboard.writeText($('txt').value).then(()=>toast('Copied'),()=>toast('Copy blocked. Select the text and copy manually.'))};
+/* QR generator: drawn to canvas, shown as an image */
+function makeQR(){const box=$('qb'),txt=$('qt').value;
+  if(!txt.trim()){box.innerHTML='<p class="note">Type something to create a QR code.</p>';return}
+  try{const q=qrcode(0,$('ec').value);q.addData(txt);q.make();
+    const n=q.getModuleCount(),px=10,pad=2,size=(n+pad*2)*px,cv=document.createElement('canvas');cv.width=cv.height=size;
+    const x=cv.getContext('2d');x.fillStyle=$('bg').value;x.fillRect(0,0,size,size);x.fillStyle=$('fg').value;
+    for(let r=0;r<n;r++)for(let c=0;c<n;c++)if(q.isDark(r,c))x.fillRect((c+pad)*px,(r+pad)*px,px,px);
+    box.innerHTML='';const im=new Image();im.alt='Generated QR code';im.src=cv.toDataURL('image/png');box.appendChild(im)
+  }catch(e){box.innerHTML='<p class="note">That is too long for a QR code. Shorten the text.</p>'}}
+['qt','fg','bg','ec'].forEach(i=>$(i).oninput=makeQR);makeQR();
+/* shared helpers */
+async function dl(name,data){try{const d=window.claude&&await claude.use('downloads');if(!d)return toast('Saving is not available in this view');await d.save({filename:name,data});}catch(e){if(!e||e.code!=='declined')toast('Could not save the file')}}
+const loadImg=f=>new Promise((ok,no)=>{const i=new Image();i.onload=()=>ok(i);i.onerror=no;i.src=URL.createObjectURL(f)});
+const toCv=im=>{const c=document.createElement('canvas');c.width=im.naturalWidth;c.height=im.naturalHeight;c.getContext('2d').drawImage(im,0,0);return c};
+const base=f=>f.name.replace(/\.\w+$/,'');
+function pdfText(lines){const p=new jspdf.jsPDF({unit:'pt',format:'a4'}),W=p.internal.pageSize.getWidth()-100,H=p.internal.pageSize.getHeight()-60;let y=60;p.setFontSize(11);lines.forEach(l=>p.splitTextToSize(l||' ',W).forEach(s=>{if(y>H){p.addPage();y=60}p.text(s,50,y);y+=16}));return p.output('blob')}
+const mkDocx=bl=>docx.Packer.toBlob(new docx.Document({sections:[{children:bl.map(b=>new docx.Paragraph({heading:b.h,children:[new docx.TextRun(b.t)]}))}]}));
+if(window.pdfjsLib)pdfjsLib.GlobalWorkerOptions.workerSrc='https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
+/* Word to PDF */
+let w2pL,w2pN;
+$('w2pf').onchange=async e=>{const f=e.target.files[0];if(!f)return;try{const r=await mammoth.extractRawText({arrayBuffer:await f.arrayBuffer()});w2pL=r.value.split('\n');w2pN=base(f);$('w2pm').textContent=f.name+' is ready ('+(r.value.trim().split(/\s+/).length)+' words).';$('w2pb').disabled=false}catch(x){toast('Could not read that file. Choose a .docx file.')}};
+$('w2pb').onclick=()=>dl(w2pN+'.pdf',pdfText(w2pL));
+/* PDF to Word */
+let p2wL,p2wN;
+$('p2wf').onchange=async e=>{const f=e.target.files[0];if(!f)return;$('p2wm').textContent='Reading…';try{const pdf=await pdfjsLib.getDocument({data:await f.arrayBuffer()}).promise,out=[];for(let i=1;i<=pdf.numPages;i++){const t=await(await pdf.getPage(i)).getTextContent();let y=null,s='';t.items.forEach(it=>{const yy=Math.round(it.transform[5]);if(y!==null&&Math.abs(yy-y)>3){out.push({t:s});s=''}y=yy;s+=it.str});out.push({t:s})}p2wL=out;p2wN=base(f);$('p2wm').textContent=f.name+' is ready ('+pdf.numPages+' pages).';$('p2wb').disabled=false}catch(x){$('p2wm').textContent='';toast('Could not read that PDF.')}};
+$('p2wb').onclick=async()=>dl(p2wN+'.docx',await mkDocx(p2wL));
+/* JPG tools */
+$('jgf').onchange=e=>{const n=e.target.files.length;$('jgn').textContent=n?n+' file'+(n>1?'s':'')+' chosen':'Choose files'};
+$('jgb').onclick=async()=>{const fs=[...$('jgf').files],m=$('jgm').value;if(!fs.length)return toast('Choose a file first');
+try{if(m==='pdf'){let p;for(const [k,f] of fs.entries()){const im=await loadImg(f),w=im.naturalWidth,h=im.naturalHeight;if(!k)p=new jspdf.jsPDF({unit:'px',format:[w,h],hotfixes:['px_scaling']});else p.addPage([w,h],w>h?'l':'p');p.addImage(toCv(im).toDataURL('image/jpeg',.92),'JPEG',0,0,w,h)}dl('images.pdf',p.output('blob'))}
+else if(m==='min'){for(const f of fs){const c=toCv(await loadImg(f)),b=await new Promise(r=>c.toBlob(r,'image/jpeg',$('jgq').value/100));toast(Math.round(f.size/1024)+' KB to '+Math.round(b.size/1024)+' KB');await dl(base(f)+'-small.jpg',b)}}
+else{const pdf=await pdfjsLib.getDocument({data:await fs[0].arrayBuffer()}).promise,pg=await pdf.getPage(Math.min(Math.max(1,+$('jgp').value||1),pdf.numPages)),vp=pg.getViewport({scale:2}),c=document.createElement('canvas');c.width=vp.width;c.height=vp.height;await pg.render({canvasContext:c.getContext('2d'),viewport:vp}).promise;c.toBlob(b=>dl(base(fs[0])+'-page.jpg',b),'image/jpeg',.9)}}catch(x){toast('That file could not be processed.')}};
+/* QR scanner */
+function decode(c){const d=c.getContext('2d').getImageData(0,0,c.width,c.height),r=jsQR(d.data,c.width,c.height);return r&&r.data}
+function found(t){$('scr').textContent=t;toast('QR code found')}
+$('scf').onchange=async e=>{const f=e.target.files[0];if(!f)return;try{const t=decode(toCv(await loadImg(f)));t?found(t):$('scr').textContent='No QR code found. Try a sharper, closer image.'}catch(x){toast('Could not read that image.')}};
+$('scc').onclick=async()=>{try{stream=await navigator.mediaDevices.getUserMedia({video:{facingMode:'environment'}});const v=$('scv');v.srcObject=stream;v.hidden=false;await v.play();const c=document.createElement('canvas');(function tick(){if(!stream)return;if(v.videoWidth){c.width=v.videoWidth;c.height=v.videoHeight;c.getContext('2d').drawImage(v,0,0);const t=decode(c);if(t){stopCam();found(t);return}}requestAnimationFrame(tick)})()}catch(e){toast('Camera not available here. Upload an image instead.')}};
+$('scx').onclick=stopCam;
+function stopCam(){stream&&stream.getTracks().forEach(t=>t.stop());stream=null;$('scv').hidden=true}
+/* Word editor */
+document.querySelectorAll('#tb [data-c]').forEach(b=>b.onclick=()=>{$('ed').focus();document.execCommand(b.dataset.c,false,b.dataset.v||null)});
+$('ed').oninput=()=>{try{localStorage.setItem('tb-doc',$('ed').innerHTML)}catch(e){}};
+try{const s=localStorage.getItem('tb-doc');if(s)$('ed').innerHTML=s}catch(e){}
+function edBlocks(){const a=[],H={H1:docx.HeadingLevel.HEADING_1,H2:docx.HeadingLevel.HEADING_2};$('ed').childNodes.forEach(n=>((n.innerText!==undefined?n.innerText:n.textContent)||'').split('\n').forEach(l=>a.push({t:l,h:H[n.tagName]})));return a}
+$('edw').onclick=async()=>dl('document.docx',await mkDocx(edBlocks()));
+$('edp').onclick=()=>dl('document.pdf',pdfText(edBlocks().map(b=>b.t)));
+</script>
+</body>
+</html>
